@@ -188,6 +188,11 @@ export default function TestimonialsCarousel({ reviewCount }: { reviewCount: num
           onFocus={() => setFocusInside(true)}
           onBlur={handleBlur}
         >
+          {/* Arrows + track share their own positioning box so the arrows
+              centre on the cards, not on cards + dots + pause control. The
+              negative margin/padding pair spans the outer gutter the arrows
+              sit in. */}
+          <div className="relative -mx-2 px-2 md:-mx-14 md:px-14">
           {/* Desktop-only side arrows */}
           <button
             onClick={prev}
@@ -249,6 +254,7 @@ export default function TestimonialsCarousel({ reviewCount }: { reviewCount: num
                 </div>
               ))}
             </div>
+          </div>
           </div>
 
           {/* Mobile: arrows flanking dots */}

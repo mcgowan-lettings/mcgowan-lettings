@@ -30,6 +30,9 @@ export default function Footer({ fabClearance = false, renderYear }: { fabCleara
             </p>
           </div>
 
+          {/* Link rows: 44px tall on touch screens (tap-target minimum), 32px
+              with a mouse/trackpad (`pointer-fine`) so the desktop footer is
+              more compact. Don't drop the min-h-11 base. */}
           {/* Quick links */}
           <div>
             <h2 className="text-white font-semibold text-sm mb-2">Quick Links</h2>
@@ -41,7 +44,7 @@ export default function Footer({ fabClearance = false, renderYear }: { fabCleara
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="inline-flex items-center min-h-11 text-white/60 hover:text-white text-sm transition-colors">
+                  <Link href={link.href} className="inline-flex items-center min-h-11 pointer-fine:min-h-8 text-white/60 hover:text-white text-sm transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -63,7 +66,7 @@ export default function Footer({ fabClearance = false, renderYear }: { fabCleara
                 { name: "Burnley", slug: "burnley" },
               ].map((area) => (
                 <li key={area.slug}>
-                  <Link href={`/areas/${area.slug}`} className="inline-flex items-center min-h-11 text-white/60 hover:text-white text-sm transition-colors">
+                  <Link href={`/areas/${area.slug}`} className="inline-flex items-center min-h-11 pointer-fine:min-h-8 text-white/60 hover:text-white text-sm transition-colors">
                     {area.name}
                   </Link>
                 </li>
@@ -87,7 +90,7 @@ export default function Footer({ fabClearance = false, renderYear }: { fabCleara
                     href={link.href}
                     target={link.href.endsWith(".pdf") ? "_blank" : undefined}
                     rel={link.href.endsWith(".pdf") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center min-h-11 text-white/60 hover:text-white text-sm transition-colors"
+                    className="inline-flex items-center min-h-11 pointer-fine:min-h-8 text-white/60 hover:text-white text-sm transition-colors"
                   >
                     {link.label}
                   </a>
@@ -99,13 +102,17 @@ export default function Footer({ fabClearance = false, renderYear }: { fabCleara
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center pt-8 gap-1 text-center">
-          <p className="text-white/60 text-xs">
-            &copy;{" "}
-            <FooterYear renderYear={renderYear} />{" "}
-            McGowan Residential Lettings Ltd. All rights reserved.
-          </p>
-          <p className="text-white/60 text-xs">
-            McGowan Residential Lettings Ltd · Registered in England &amp; Wales, company no. 07598462
+          {/* One line: the company name appears once and doubles as the
+              statutory registered name (name + place + number must all stay).
+              Wraps between the two halves on narrow screens. */}
+          <p className="flex flex-wrap items-center justify-center gap-x-2 text-white/60 text-xs">
+            <span>
+              &copy;{" "}
+              <FooterYear renderYear={renderYear} />{" "}
+              McGowan Residential Lettings Ltd
+            </span>
+            <span className="hidden sm:inline text-white/40" aria-hidden="true">·</span>
+            <span>Registered in England &amp; Wales, company no. 07598462</span>
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-2 text-white/60 text-xs">
             <span>Regulated by</span>

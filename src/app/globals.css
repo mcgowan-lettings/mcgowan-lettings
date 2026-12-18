@@ -117,6 +117,17 @@ body {
 .animate-fade-in { animation: fadeIn 0.6s ease-out both; }
 .animate-slide-down { animation: slideDown 0.5s ease-out both; }
 
+/* Home hero h1 only. Same motion as fadeInUp, but starts at opacity 0.01
+   instead of 0: Chrome doesn't count a fully transparent element as painted,
+   so a 0-opacity start delayed LCP until the animation ran (why the h1 lost
+   its entrance animation once before). 0.01 is invisible to the eye but
+   counts from first paint. Don't "tidy" it to 0. */
+@keyframes heroTitleIn {
+  from { opacity: 0.01; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-hero-title { animation: heroTitleIn 0.7s ease-out both; }
+
 /* Respect users who prefer reduced motion — collapse animations to ~zero
    duration so animation-fill-mode 'both' jumps straight to the visible
    end-state (no flicker, no permanently-invisible content). */
