@@ -18,7 +18,7 @@ Next.js 16.3 (App Router, Server Actions) · React 19 · Supabase (Postgres + Au
 - `gh` CLI
 - `vercel` CLI — project is under the `web-admin@` Vercel account; the local CLI **isn't** logged into it, so don't try to `vercel link` or deploy. Deploys happen via the GitHub integration on push to `main`.
 - `supabase` CLI — linked to the `mcgowan-lettings` project. Schema lives in the dashboard; `supabase/migrations/` only appears if you run `supabase db pull` (today only `supabase/.temp/` cache exists, gitignored).
-- Playwright MCP — before using it, check whether the dev server is running on `localhost:3000` and start it with `npm run dev` (background) if it isn't.
+- Playwright CLI (`playwright-cli`, installed globally with its skill; there is no Playwright MCP) for browser checks — before using it, check whether the dev server is running on `localhost:3000` and start it with `npm run dev` (background) if it isn't.
 
 ## Auth & security model (get this right — it's the core invariant)
 
